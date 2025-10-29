@@ -1,0 +1,61 @@
+﻿
+@{
+    ViewData["Title"] = "Agenda";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Estilos {
+
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css' rel='stylesheet' />
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-second-primary">
+        <h6 class="m-0 font-weight-bold text-white">Calendario de Mantenimientos Programados</h6>
+    </div>
+
+    <div class="card-body">
+
+        <div id='calendarioMantenimientos'></div>
+
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendarioMantenimientos');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+
+                // Configuración de visualización y navegación
+                initialView: 'dayGridMonth',
+
+                // CAMBIO 1: IDIOMA ESPAÑOL (para que 'today' salga como 'Hoy')
+                locale: 'es',
+                themeSystem: 'bootstrap',
+
+                // CAMBIO 2: SIMPLIFICAR LA BARRA DE HERRAMIENTAS
+                headerToolbar: {
+                    // Solo dejamos los botones de navegación y el título.
+                    // 'prev,next today' se mostrará como 'Ant, Sig Hoy' gracias a locale: 'es'
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: '' // Dejamos el lado derecho vacío para eliminar month, week, list
+                },
+
+                // Fuente de datos de los eventos
+                events: '@Url.Action("ObtenerMantenimientos", "Programaciones")',
+
+                // Diseño de los eventos (opcional)
+                eventDisplay: 'block',
+                eventColor: '#6f42c1',
+            });
+
+            calendar.render();
+        });
+    </script>
+}
